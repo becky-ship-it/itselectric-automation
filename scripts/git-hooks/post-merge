@@ -1,0 +1,9 @@
+#!/bin/bash
+# Restart the running server after a pull/merge that touches src/ or server/,
+# so the live process never drifts from what's on disk.
+if git diff --name-only HEAD@{1} HEAD -- src/ server/ 2>/dev/null | grep -q .; then
+  if launchctl list | grep -q com.itselectric.server 2>/dev/null; then
+    echo "Restarting com.itselectric.server (src/ or server/ changed)..."
+    launchctl kickstart -k "gui/$(id -u)/com.itselectric.server"
+  fi
+fi

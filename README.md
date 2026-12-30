@@ -40,6 +40,8 @@ launchctl unload ~/Library/LaunchAgents/com.itselectric.server.plist
 launchctl load ~/Library/LaunchAgents/com.itselectric.server.plist
 ```
 
+`install_service.sh` also points git at `scripts/git-hooks` (`git config core.hooksPath scripts/git-hooks`), so committing or pulling changes to `src/` or `server/` automatically restarts the running service — a long-lived `uvicorn` process otherwise keeps running old code after a fix lands on disk. Run `git config core.hooksPath scripts/git-hooks` manually if you're not using the LaunchAgent.
+
 ## Configuration
 
 All settings are managed through the web UI at `/config`. No config file editing required after initial setup.

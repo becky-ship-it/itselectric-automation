@@ -1,0 +1,9 @@
+#!/bin/bash
+# Restart the running server after commits that touch src/ or server/,
+# so the live process never drifts from what's on disk.
+if git diff-tree --no-commit-id --name-only -r HEAD -- src/ server/ | grep -q .; then
+  if launchctl list | grep -q com.itselectric.server 2>/dev/null; then
+    echo "Restarting com.itselectric.server (src/ or server/ changed)..."
+    launchctl kickstart -k "gui/$(id -u)/com.itselectric.server"
+  fi
+fi

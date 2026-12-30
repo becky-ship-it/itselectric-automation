@@ -7,6 +7,10 @@ PLIST_LABEL="com.itselectric.server"
 PLIST_PATH="$HOME/Library/LaunchAgents/$PLIST_LABEL.plist"
 LOG_PATH="$HOME/Library/Logs/itselectric-server.log"
 
+# Wire up git hooks that restart the running service after commits/merges
+# touch src/ or server/, so a long-running process never drifts from disk.
+git -C "$SCRIPT_DIR" config core.hooksPath scripts/git-hooks
+
 # Unload existing service if present
 if launchctl list | grep -q "$PLIST_LABEL" 2>/dev/null; then
   echo "Stopping existing service..."
